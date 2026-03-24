@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeting Minutes App</title>
+    <!-- Tailwind CSS with Dark Mode support -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Segoe UI', 'Roboto', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+        }
+
+        /* Custom Scrollbar */
+        textarea::-webkit-scrollbar {
+            width: 8px;
+        }
+        textarea::-webkit-scrollbar-track {
+            background: #f1f5f9; 
+            border-radius: 4px;
+        }
+        textarea::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        textarea::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        /* Dark Mode Scrollbar */
+        .dark textarea::-webkit-scrollbar-track {
+            background: #1e293b; 
+        }
+        .dark textarea::-webkit-scrollbar-thumb {
+            background: #475569; 
+        }
+        .dark textarea::-webkit-scrollbar-thumb:hover {
+            background: #64748b; 
+        }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 h-screen flex flex-col md:flex-row m-0 overflow-hidden text-slate-800 dark:text-slate-200 transition-colors duration-300">
+
+    <!-- Left Panel: Editor -->
+    <div id="leftPanel" class="flex-[2] md:flex-[7] p-4 md:p-8 bg-white dark:bg-slate-800 flex flex-col h-full z-10 transition-colors duration-300">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-4 gap-3">
+            <h2 class="text-xl font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                Meeting Notes
+            </h2>
+            
+            <div class="flex flex-wrap items-center gap-2">
+                <!-- Theme Toggle -->
+                <button id="themeToggle" class="px-3 py-1.5 text-sm rounded-lg border border-slate-200 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors shadow-sm">
+                    Dark Mode
+                </button>
+                <!-- Export Buttons -->
+                <button onclick="exportTXT()" class="px-3 py-1.5 text-sm bg-indigo-50 text-indigo-700 border border-indigo-100 dark:bg-indigo-900/30 dark:text-indigo-300 dark:border-indigo-800/50 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 rounded-lg transition-colors font-medium shadow-sm flex items-center gap-1">
+                    TXT
+                </button>
+                <button onclick="exportDOC()" class="px-3 py-1.5 text-sm bg-blue-50 text-blue-700 border border-blue-100 dark:bg-blue-900/30 dark:text-blue-300 dark:border-blue-800/50 hover:bg-blue-100 dark:hover:bg-blue-900/50 rounded-lg transition-colors font-medium shadow-sm flex items-center gap-1">
+                    Word
+                </button>
+                
+                <span id="saveStatus" class="text-xs text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-700 px-3 py-1.5 rounded-full ml-1">Auto-saved</span>
+            </div>
+        </div>
+        <textarea 
+            id="editor" 
+            class="flex-grow w-full py-2 text-lg border-none focus:ring-0 outline-none resize-none bg-transparent placeholder-slate-400 dark:placeholder-slate-500 text-slate-800 dark:text-slate-100"
+            placeholder="Type meeting notes here... &#10;(Auto-saving enabled)"
+        ></textarea>
+    </div>
+
+    <!-- Resizer -->
+    <div id="resizer" class="hidden md:flex w-2 bg-slate-200 dark:bg-slate-700 hover:bg-indigo-400 dark:hover:bg-indigo-500 cursor-col-resize items-center justify-center transition-colors duration-150 z-20 group">
+        <div class="h-10 w-1 bg-slate-400 dark:bg-slate-500 rounded-full group-hover:bg-white transition-colors"></div>
+    </div>
+
+    <!-- Right Panel: Audio Controls -->
+    <div id="rightPanel" class="flex-[1] md:flex-[3] p-4 md:p-8 bg-indigo-50/40 dark:bg-slate-900 flex flex-col h-full overflow-y-auto transition-colors duration-300 flex-grow">
+        <h2 class="text-xl font-semibold text-slate-800 dark:text-slate-100 mb-6 flex items-center gap-2">
+            Audio Controls
+        </h2>
+        
+        <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-indigo-100 dark:border-slate-700 mb-4 shadow-sm transition-colors duration-300">
+            <label for="audioFile" class="block text-sm font-medium text-slate-600 dark:text-slate-300 mb-3">Select Audio File:</label>
+            <input 
+                type="file" 
+                id="audioFile" 
+                accept="audio/*"
+                class="block w-full text-sm text-slate-500 dark:text-slate-400 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-medium file:bg-indigo-50 file:text-indigo-700 dark:file:bg-indigo-900/30 dark:file:text-indigo-300 hover:file:bg-indigo-100 dark:hover:file:bg-indigo-900/50 cursor-pointer mb-5 transition-colors"
+            >
+            
+            <audio id="audioPlayer" controls class="w-full h-11 rounded-lg outline-none mb-5"></audio>
+            
+            <div class="space-y-3 border-t border-slate-100 dark:border-slate-700 pt-5">
+                <div class="flex items-center justify-between">
+                    <label class="text-sm font-medium text-slate-600 dark:text-slate-300">Rewind (sec):</label>
+                    <input type="number" id="rewindSec" value="5" min="1" max="60" class="w-16 p-1.5 text-center text-sm border border-slate-200 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-lg focus:ring-2 focus:ring-indigo-400 outline-none transition-colors">
+                </div>
+                <div class="flex items-center justify-between">
+                    <label class="text-sm font-medium text-slate-600 dark:text-slate-300">Forward (sec):</label>
+                    <input type="number" id="forwardSec" value="3" min="1" max="60" class="w-16 p-1.5 text-center text-sm border border-slate-200 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-lg focus:ring-2 focus:ring-indigo-400 outline-none transition-colors">
+                </div>
+            </div>
+        </div>
+
+        <div id="statusMsg" class="mb-4 p-3.5 rounded-xl text-sm font-medium text-center bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 transition-colors duration-300 shadow-sm">
+            Status: Please upload an audio file
+        </div>
+
+        <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-indigo-100 dark:border-slate-700 shadow-sm transition-colors duration-300">
+            <h3 class="text-sm font-semibold text-slate-800 dark:text-slate-200 mb-4 flex items-center gap-2">
+                Hotkey Settings (Click to change):
+            </h3>
+            <div class="space-y-3 text-sm text-slate-600 dark:text-slate-400">
+                <div class="flex items-center justify-between">
+                    <span>Play / Pause</span>
+                    <input type="text" id="inputPlayPause" readonly class="w-24 text-center font-semibold text-indigo-700 dark:text-indigo-300 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg p-1.5 focus:ring-2 focus:ring-indigo-400 cursor-pointer outline-none transition-colors" value="F9">
+                </div>
+                <div class="flex items-center justify-between">
+                    <span>Rewind</span>
+                    <input type="text" id="inputRewind" readonly class="w-24 text-center font-semibold text-indigo-700 dark:text-indigo-300 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg p-1.5 focus:ring-2 focus:ring-indigo-400 cursor-pointer outline-none transition-colors" value="F10">
+                </div>
+                <div class="flex items-center justify-between">
+                    <span>Forward</span>
+                    <input type="text" id="inputForward" readonly class="w-24 text-center font-semibold text-indigo-700 dark:text-indigo-300 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg p-1.5 focus:ring-2 focus:ring-indigo-400 cursor-pointer outline-none transition-colors" value="F11">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Dark Mode System ---
+        const htmlEl = document.documentElement;
+        const themeToggle = document.getElementById('themeToggle');
+
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            htmlEl.classList.add('dark');
+            themeToggle.textContent = 'Light Mode';
+        } else {
+            htmlEl.classList.remove('dark');
+            themeToggle.textContent = 'Dark Mode';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            if (htmlEl.classList.contains('dark')) {
+                localStorage.setItem('theme', 'dark');
+                themeToggle.textContent = 'Light Mode';
+            } else {
+                localStorage.setItem('theme', 'light');
+                themeToggle.textContent = 'Dark Mode';
+            }
+        });
+
+        // --- Export System ---
+        const editor = document.getElementById('editor');
+
+        function exportTXT() {
+            const text = editor.value;
+            if(!text.trim()) return alert("No text to save.");
+            
+            const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Meeting_Notes.txt';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function exportDOC() {
+            const text = editor.value;
+            if(!text.trim()) return alert("No text to save.");
+
+            const htmlContent = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head><meta charset='utf-8'><title>Meeting Notes</title></head>
+                <body style="font-family: 'Segoe UI', Arial, sans-serif;">
+                    ${text.replace(/\n/g, '<br>')}
+                </body>
+                </html>
+            `;
+            
+            const blob = new Blob(['\ufeff', htmlContent], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Meeting_Notes.doc';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        const audioPlayer = document.getElementById('audioPlayer');
+        const audioFile = document.getElementById('audioFile');
+        const rewindSec = document.getElementById('rewindSec');
+        const forwardSec = document.getElementById('forwardSec');
+        const statusMsg = document.getElementById('statusMsg');
+        const saveStatus = document.getElementById('saveStatus');
+
+        // --- Hotkey Settings ---
+        const inputPlayPause = document.getElementById('inputPlayPause');
+        const inputRewind = document.getElementById('inputRewind');
+        const inputForward = document.getElementById('inputForward');
+        
+        let hotkeyPlayPause = localStorage.getItem('hotkey_play_pause') || 'F9';
+        let hotkeyRewind = localStorage.getItem('hotkey_rewind') || 'F10';
+        let hotkeyForward = localStorage.getItem('hotkey_forward') || 'F11';
+        
+        inputPlayPause.value = hotkeyPlayPause;
+        inputRewind.value = hotkeyRewind;
+        inputForward.value = hotkeyForward;
+        
+        function formatKey(e) {
+            let keys = [];
+            if (e.ctrlKey) keys.push('Ctrl');
+            if (e.altKey) keys.push('Alt');
+            if (e.shiftKey) keys.push('Shift');
+            if (e.metaKey) keys.push('Meta');
+            
+            let key = e.key;
+            if (['Control', 'Alt', 'Shift', 'Meta'].includes(key)) return keys.join('+');
+            
+            if (key === ' ') key = 'Space';
+            else if (key.length === 1) key = key.toUpperCase();
+            
+            keys.push(key);
+            return keys.join('+');
+        }
+
+        function setupHotkeyInput(inputElement, storageKey, updateVarCallback, defaultKey) {
+            inputElement.addEventListener('keydown', function(e) {
+                e.preventDefault(); 
+                e.stopPropagation(); 
+                
+                const keyStr = formatKey(e);
+                
+                if (['Control', 'Alt', 'Shift', 'Meta'].includes(e.key)) {
+                    inputElement.value = keyStr + '+...';
+                    return;
+                }
+                
+                inputElement.value = keyStr;
+                localStorage.setItem(storageKey, keyStr);
+                updateVarCallback(keyStr);
+                
+                inputElement.blur();
+                updateStatus(`Saved: ${keyStr}`, 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400');
+            });
+            
+            inputElement.addEventListener('blur', function() {
+                inputElement.value = localStorage.getItem(storageKey) || defaultKey;
+            });
+        }
+        
+        setupHotkeyInput(inputPlayPause, 'hotkey_play_pause', (val) => { hotkeyPlayPause = val; }, 'F9');
+        setupHotkeyInput(inputRewind, 'hotkey_rewind', (val) => { hotkeyRewind = val; }, 'F10');
+        setupHotkeyInput(inputForward, 'hotkey_forward', (val) => { hotkeyForward = val; }, 'F11');
+
+        function updateStatus(text, colorClasses) {
+            statusMsg.textContent = text;
+            statusMsg.className = `mb-4 p-3.5 rounded-xl text-sm font-medium text-center transition-colors duration-300 shadow-sm ${colorClasses}`;
+        }
+
+        // --- Auto-save System ---
+        const savedNotes = localStorage.getItem('meeting_notes');
+        if (savedNotes) {
+            editor.value = savedNotes;
+        }
+
+        let saveTimeout;
+        editor.addEventListener('input', () => {
+            saveStatus.textContent = 'Saving...';
+            clearTimeout(saveTimeout);
+            
+            saveTimeout = setTimeout(() => {
+                localStorage.setItem('meeting_notes', editor.value);
+                saveStatus.textContent = 'Auto-saved';
+            }, 500);
+        });
+
+        audioFile.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const objectUrl = URL.createObjectURL(file);
+                audioPlayer.src = objectUrl;
+                updateStatus(`Ready to play`, 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400');
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.target === inputPlayPause || e.target === inputRewind || e.target === inputForward) return;
+
+            const pressedKey = formatKey(e);
+
+            if (pressedKey !== hotkeyPlayPause && pressedKey !== hotkeyRewind && pressedKey !== hotkeyForward) return;
+
+            e.preventDefault(); 
+
+            if (!audioPlayer.src) {
+                updateStatus('Please select an audio file', 'bg-red-50 text-red-600 dark:bg-red-900/30 dark:text-red-400');
+                audioFile.classList.add('ring-2', 'ring-red-400', 'ring-offset-1', 'dark:ring-offset-slate-800');
+                setTimeout(() => audioFile.classList.remove('ring-2', 'ring-red-400', 'ring-offset-1', 'dark:ring-offset-slate-800'), 1000);
+                return;
+            }
+
+            if (pressedKey === hotkeyPlayPause) {
+                if (audioPlayer.paused) {
+                    audioPlayer.play();
+                    updateStatus('Playing...', 'bg-indigo-50 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400');
+                } else {
+                    audioPlayer.pause();
+                    updateStatus('Paused', 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400');
+                }
+            } 
+            else if (pressedKey === hotkeyRewind) {
+                let sec = parseFloat(rewindSec.value) || 5;
+                audioPlayer.currentTime = Math.max(0, audioPlayer.currentTime - sec);
+                audioPlayer.play();
+                updateStatus(`Rewinded ${sec}s`, 'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300');
+            }
+            else if (pressedKey === hotkeyForward) {
+                let sec = parseFloat(forwardSec.value) || 3;
+                let newTime = audioPlayer.currentTime + sec;
+                if (audioPlayer.duration && newTime > audioPlayer.duration) {
+                    newTime = audioPlayer.duration;
+                }
+                audioPlayer.currentTime = newTime;
+                audioPlayer.play();
+                updateStatus(`Forwarded ${sec}s`, 'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300');
+            }
+        });
+
+        audioPlayer.addEventListener('play', () => {
+            updateStatus('Playing...', 'bg-indigo-50 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400');
+        });
+        
+        audioPlayer.addEventListener('pause', () => {
+            updateStatus('Paused', 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400');
+        });
+
+        // --- Resizable Panels ---
+        const resizer = document.getElementById('resizer');
+        const leftPanel = document.getElementById('leftPanel');
+        let isResizing = false;
+
+        resizer.addEventListener('mousedown', (e) => {
+            isResizing = true;
+            document.body.style.cursor = 'col-resize';
+            document.body.style.userSelect = 'none'; 
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            if (!isResizing) return;
+            
+            let newWidth = (e.clientX / window.innerWidth) * 100;
+            
+            if (newWidth < 20) newWidth = 20;
+            if (newWidth > 80) newWidth = 80;
+
+            leftPanel.style.flex = `0 0 ${newWidth}%`;
+        });
+
+        document.addEventListener('mouseup', () => {
+            if (isResizing) {
+                isResizing = false;
+                document.body.style.cursor = '';
+                document.body.style.userSelect = '';
+            }
+        });
+    </script>
+</body>
+</html>
