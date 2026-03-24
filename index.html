@@ -74,6 +74,9 @@
                 <button onclick="exportDOC()" class="px-3 py-1.5 text-sm bg-blue-50 text-blue-700 border border-blue-100 dark:bg-blue-900/30 dark:text-blue-300 dark:border-blue-800/50 hover:bg-blue-100 dark:hover:bg-blue-900/50 rounded-lg transition-colors font-medium shadow-sm flex items-center gap-1">
                     Word
                 </button>
+                <button onclick="clearNotes(this)" class="px-3 py-1.5 text-sm bg-red-50 text-red-700 border border-red-100 dark:bg-red-900/30 dark:text-red-300 dark:border-red-800/50 hover:bg-red-100 dark:hover:bg-red-900/50 rounded-lg transition-colors font-medium shadow-sm flex items-center justify-center gap-1 w-[60px]">
+                    Clear
+                </button>
                 
                 <span id="saveStatus" class="text-xs text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-700 px-3 py-1.5 rounded-full ml-1">Auto-saved</span>
             </div>
@@ -116,6 +119,17 @@
                     <label class="text-sm font-medium text-slate-600 dark:text-slate-300">Forward (sec):</label>
                     <input type="number" id="forwardSec" value="3" min="1" max="60" class="w-16 p-1.5 text-center text-sm border border-slate-200 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-lg focus:ring-2 focus:ring-indigo-400 outline-none transition-colors">
                 </div>
+                <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-700/50 mt-2">
+                    <label class="text-sm font-medium text-slate-600 dark:text-slate-300">Playback Speed:</label>
+                    <select id="playbackSpeed" class="w-20 p-1.5 text-sm border border-slate-200 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-lg focus:ring-2 focus:ring-indigo-400 outline-none transition-colors">
+                        <option value="0.5">0.5x</option>
+                        <option value="0.75">0.75x</option>
+                        <option value="1" selected>1.0x</option>
+                        <option value="1.25">1.25x</option>
+                        <option value="1.5">1.5x</option>
+                        <option value="2">2.0x</option>
+                    </select>
+                </div>
             </div>
         </div>
 
@@ -139,6 +153,10 @@
                 <div class="flex items-center justify-between">
                     <span>Forward</span>
                     <input type="text" id="inputForward" readonly class="w-24 text-center font-semibold text-indigo-700 dark:text-indigo-300 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg p-1.5 focus:ring-2 focus:ring-indigo-400 cursor-pointer outline-none transition-colors" value="F11">
+                </div>
+                <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-700/50 mt-2">
+                    <span>Insert Timestamp</span>
+                    <input type="text" id="inputTimestamp" readonly class="w-24 text-center font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-700/50 rounded-lg p-1.5 focus:ring-2 focus:ring-emerald-400 cursor-pointer outline-none transition-colors" value="F12">
                 </div>
             </div>
         </div>
@@ -173,7 +191,10 @@
 
         function exportTXT() {
             const text = editor.value;
-            if(!text.trim()) return alert("No text to save.");
+            if(!text.trim()) {
+                updateStatus("No text to save.", 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400');
+                return;
+            }
             
             const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
             const url = URL.createObjectURL(blob);
@@ -186,7 +207,10 @@
 
         function exportDOC() {
             const text = editor.value;
-            if(!text.trim()) return alert("No text to save.");
+            if(!text.trim()) {
+                updateStatus("No text to save.", 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400');
+                return;
+            }
 
             const htmlContent = `
                 <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
@@ -206,6 +230,29 @@
             URL.revokeObjectURL(url);
         }
 
+        let clearConfirmTimeout;
+        function clearNotes(btn) {
+            if (btn.innerText.trim() === 'Clear') {
+                btn.innerText = 'Sure?';
+                btn.style.backgroundColor = '#dc2626'; // bg-red-600 override
+                btn.style.color = '#ffffff';
+                clearConfirmTimeout = setTimeout(() => {
+                    btn.innerText = 'Clear';
+                    btn.style.backgroundColor = '';
+                    btn.style.color = '';
+                }, 3000);
+            } else {
+                clearTimeout(clearConfirmTimeout);
+                editor.value = '';
+                localStorage.removeItem('meeting_notes');
+                saveStatus.textContent = 'Cleared';
+                btn.innerText = 'Clear';
+                btn.style.backgroundColor = '';
+                btn.style.color = '';
+                updateStatus('Notes cleared.', 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400');
+            }
+        }
+
         const audioPlayer = document.getElementById('audioPlayer');
         const audioFile = document.getElementById('audioFile');
         const rewindSec = document.getElementById('rewindSec');
@@ -217,15 +264,25 @@
         const inputPlayPause = document.getElementById('inputPlayPause');
         const inputRewind = document.getElementById('inputRewind');
         const inputForward = document.getElementById('inputForward');
+        const inputTimestamp = document.getElementById('inputTimestamp');
+        const playbackSpeed = document.getElementById('playbackSpeed');
         
         let hotkeyPlayPause = localStorage.getItem('hotkey_play_pause') || 'F9';
         let hotkeyRewind = localStorage.getItem('hotkey_rewind') || 'F10';
         let hotkeyForward = localStorage.getItem('hotkey_forward') || 'F11';
+        let hotkeyTimestamp = localStorage.getItem('hotkey_timestamp') || 'F12';
         
         inputPlayPause.value = hotkeyPlayPause;
         inputRewind.value = hotkeyRewind;
         inputForward.value = hotkeyForward;
+        if(inputTimestamp) inputTimestamp.value = hotkeyTimestamp;
         
+        // Speed Control
+        playbackSpeed.addEventListener('change', (e) => {
+            audioPlayer.playbackRate = parseFloat(e.target.value);
+            updateStatus(`Speed set to ${e.target.value}x`, 'bg-indigo-50 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400');
+        });
+
         function formatKey(e) {
             let keys = [];
             if (e.ctrlKey) keys.push('Ctrl');
@@ -271,6 +328,7 @@
         setupHotkeyInput(inputPlayPause, 'hotkey_play_pause', (val) => { hotkeyPlayPause = val; }, 'F9');
         setupHotkeyInput(inputRewind, 'hotkey_rewind', (val) => { hotkeyRewind = val; }, 'F10');
         setupHotkeyInput(inputForward, 'hotkey_forward', (val) => { hotkeyForward = val; }, 'F11');
+        if(inputTimestamp) setupHotkeyInput(inputTimestamp, 'hotkey_timestamp', (val) => { hotkeyTimestamp = val; }, 'F12');
 
         function updateStatus(text, colorClasses) {
             statusMsg.textContent = text;
@@ -299,16 +357,44 @@
             if (file) {
                 const objectUrl = URL.createObjectURL(file);
                 audioPlayer.src = objectUrl;
+                audioPlayer.playbackRate = parseFloat(playbackSpeed.value);
                 updateStatus(`Ready to play`, 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400');
             }
         });
 
+        // Insert Timestamp Function
+        function insertTimestamp() {
+            if (!audioPlayer.src) {
+                updateStatus('Please select an audio file first', 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400');
+                return;
+            }
+            const time = Math.floor(audioPlayer.currentTime);
+            const hrs = Math.floor(time / 3600);
+            const mins = Math.floor((time % 3600) / 60);
+            const secs = time % 60;
+            
+            const minStr = mins.toString().padStart(2, '0');
+            const secStr = secs.toString().padStart(2, '0');
+            const timeString = hrs > 0 ? `[${hrs.toString().padStart(2, '0')}:${minStr}:${secStr}] ` : `[${minStr}:${secStr}] `;
+
+            const startPos = editor.selectionStart;
+            const endPos = editor.selectionEnd;
+            const text = editor.value;
+            editor.value = text.substring(0, startPos) + timeString + text.substring(endPos);
+            editor.selectionStart = editor.selectionEnd = startPos + timeString.length;
+            editor.focus();
+
+            localStorage.setItem('meeting_notes', editor.value);
+            saveStatus.textContent = 'Auto-saved';
+            updateStatus(`Inserted timestamp ${timeString.trim()}`, 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400');
+        }
+
         document.addEventListener('keydown', function(e) {
-            if (e.target === inputPlayPause || e.target === inputRewind || e.target === inputForward) return;
+            if (e.target === inputPlayPause || e.target === inputRewind || e.target === inputForward || e.target === inputTimestamp) return;
 
             const pressedKey = formatKey(e);
 
-            if (pressedKey !== hotkeyPlayPause && pressedKey !== hotkeyRewind && pressedKey !== hotkeyForward) return;
+            if (pressedKey !== hotkeyPlayPause && pressedKey !== hotkeyRewind && pressedKey !== hotkeyForward && pressedKey !== hotkeyTimestamp) return;
 
             e.preventDefault(); 
 
@@ -343,6 +429,9 @@
                 audioPlayer.currentTime = newTime;
                 audioPlayer.play();
                 updateStatus(`Forwarded ${sec}s`, 'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300');
+            }
+            else if (pressedKey === hotkeyTimestamp) {
+                insertTimestamp();
             }
         });
 
