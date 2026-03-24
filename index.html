@@ -4,15 +4,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meeting Minutes App</title>
-    <!-- Tailwind CSS with Dark Mode support -->
+    <!-- Tailwind CSS with Custom Theme Engine -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
-            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
                         sans: ['Segoe UI', 'Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        theme: {
+                            bg: 'var(--color-bg)',
+                            panel: 'var(--color-panel)',
+                            text: 'var(--color-text)',
+                            muted: 'var(--color-muted)',
+                            border: 'var(--color-border)',
+                            
+                            primary: 'var(--color-primary)',
+                            'primary-bg': 'var(--color-primary-bg)',
+                            
+                            'btn-primary': 'var(--btn-primary-bg)',
+                            'btn-primary-text': 'var(--btn-primary-text)',
+                            'btn-primary-hover': 'var(--btn-primary-hover)',
+                            
+                            'btn-warning': 'var(--btn-warning-bg)',
+                            'btn-warning-text': 'var(--btn-warning-text)',
+                            'btn-warning-hover': 'var(--btn-warning-hover)',
+                            
+                            'btn-danger': 'var(--btn-danger-bg)',
+                            'btn-danger-text': 'var(--btn-danger-text)',
+                            'btn-danger-hover': 'var(--btn-danger-hover)',
+                        }
                     }
                 }
             }
@@ -25,103 +48,226 @@
             font-family: 'Roboto', sans-serif;
         }
 
-        /* Custom Scrollbar */
+        /* --- 1. PASTEL THEME --- */
+        :root[data-theme="pastel"] {
+            --color-bg: #F7F7F7;
+            --color-panel: #FFFFFF;
+            --color-text: #334155;
+            --color-muted: #94a3b8;
+            --color-border: #e2e8f0;
+            
+            --color-primary: #609EAD;
+            --color-primary-bg: #e0f0f5;
+            
+            --btn-primary-bg: #609EAD;
+            --btn-primary-text: #FFFFFF;
+            --btn-primary-hover: #4d7e8a;
+            
+            --btn-warning-bg: #F3CF91;
+            --btn-warning-text: #7a5010;
+            --btn-warning-hover: #e0b976;
+            
+            --btn-danger-bg: #F6B6B6;
+            --btn-danger-text: #be123c;
+            --btn-danger-hover: #e39a9a;
+        }
+
+        /* --- 2. COFFEE THEME --- */
+        :root[data-theme="coffee"] {
+            --color-bg: #E5C690;
+            --color-panel: #FCFAFA;
+            --color-text: #533F38;
+            --color-muted: #8b7369;
+            --color-border: #d1bba4;
+            
+            --color-primary: #986C51;
+            --color-primary-bg: #f2e9e4;
+            
+            --btn-primary-bg: #986C51;
+            --btn-primary-text: #FFFFFF;
+            --btn-primary-hover: #7a5640;
+            
+            --btn-warning-bg: #BE8E60;
+            --btn-warning-text: #FCFAFA;
+            --btn-warning-hover: #9e754e;
+            
+            --btn-danger-bg: #533F38;
+            --btn-danger-text: #FCFAFA;
+            --btn-danger-hover: #3b2d28;
+        }
+
+        /* --- 3. LAVENDER THEME --- */
+        :root[data-theme="lavender"] {
+            --color-bg: #F3DBCF;
+            --color-panel: #FCF9F9;
+            --color-text: #5A546A;
+            --color-muted: #9a94a8;
+            --color-border: #e6dce3;
+            
+            --color-primary: #B6B4C2;
+            --color-primary-bg: #f0eff2;
+            
+            --btn-primary-bg: #B6B4C2;
+            --btn-primary-text: #FFFFFF;
+            --btn-primary-hover: #9c9aa8;
+            
+            --btn-warning-bg: #C9BBC8;
+            --btn-warning-text: #5A546A;
+            --btn-warning-hover: #b0a3af;
+            
+            --btn-danger-bg: #E5C1CD;
+            --btn-danger-text: #8c5d6e;
+            --btn-danger-hover: #cfaeb9;
+        }
+
+        /* --- 4. NIGHTSHADE (CYBER) THEME --- */
+        :root[data-theme="nightshade"] {
+            --color-bg: #1A1A28;
+            --color-panel: #222240;
+            --color-text: #E0E0FF;
+            --color-muted: #8B8BA7;
+            --color-border: #1C1C2E;
+            
+            --color-primary: #00E5FF;
+            --color-primary-bg: #111118;
+            
+            --btn-primary-bg: #00E5FF;
+            --btn-primary-text: #1A1A28;
+            --btn-primary-hover: #00b3cc;
+            
+            --btn-warning-bg: #FFD700;
+            --btn-warning-text: #1A1A28;
+            --btn-warning-hover: #ccac00;
+            
+            --btn-danger-bg: #FF3366;
+            --btn-danger-text: #FFFFFF;
+            --btn-danger-hover: #cc2952;
+        }
+
+        /* --- 5. SUNSET THEME --- */
+        :root[data-theme="sunset"] {
+            --color-bg: #F5CEC7;
+            --color-panel: #FCF5F4;
+            --color-text: #5E4B48;
+            --color-muted: #A38C89;
+            --color-border: #E8D5D2;
+            
+            --color-primary: #E79796;
+            --color-primary-bg: #FCEBEA;
+            
+            --btn-primary-bg: #E79796;
+            --btn-primary-text: #FFFFFF;
+            --btn-primary-hover: #D68685;
+            
+            --btn-warning-bg: #FFB284;
+            --btn-warning-text: #663C24;
+            --btn-warning-hover: #E6A077;
+            
+            --btn-danger-bg: #C6C09C;
+            --btn-danger-text: #4A4731;
+            --btn-danger-hover: #B3AD8B;
+        }
+
+        /* Custom Scrollbar - Adapts to current theme */
         textarea::-webkit-scrollbar {
             width: 8px;
         }
         textarea::-webkit-scrollbar-track {
-            background: #f1f5f9; 
-            border-radius: 4px;
+            background: transparent; 
         }
         textarea::-webkit-scrollbar-thumb {
-            background: #cbd5e1; 
+            background: var(--color-border); 
             border-radius: 4px;
         }
         textarea::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8; 
-        }
-
-        /* Dark Mode Scrollbar */
-        .dark textarea::-webkit-scrollbar-track {
-            background: #1e293b; 
-        }
-        .dark textarea::-webkit-scrollbar-thumb {
-            background: #475569; 
-        }
-        .dark textarea::-webkit-scrollbar-thumb:hover {
-            background: #64748b; 
+            background: var(--color-primary); 
         }
     </style>
 </head>
-<body class="bg-slate-50 dark:bg-slate-900 h-screen flex flex-col md:flex-row m-0 overflow-hidden text-slate-800 dark:text-slate-200 transition-colors duration-300">
+<body class="bg-theme-bg text-theme-text h-screen flex flex-col md:flex-row m-0 overflow-hidden transition-colors duration-500">
 
     <!-- Left Panel: Editor -->
-    <div id="leftPanel" class="flex-[2] md:flex-[7] p-4 md:p-8 bg-white dark:bg-slate-800 flex flex-col h-full z-10 transition-colors duration-300">
-        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-4 gap-3">
-            <h2 class="text-xl font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+    <div id="leftPanel" class="flex-[2] md:flex-[7] p-4 md:p-8 bg-theme-panel flex flex-col h-full z-10 transition-colors duration-500 shadow-sm border-r border-theme-border">
+        <div class="flex flex-col xl:flex-row items-start xl:items-center justify-between mb-4 gap-3">
+            <h2 class="text-xl font-bold text-theme-primary flex items-center gap-2 transition-colors duration-500 tracking-wide">
                 Meeting Notes
             </h2>
             
             <div class="flex flex-wrap items-center gap-2">
-                <!-- Theme Toggle -->
-                <button id="themeToggle" class="px-3 py-1.5 text-sm rounded-lg border border-slate-200 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors shadow-sm">
-                    Dark Mode
-                </button>
-                <!-- Export Buttons -->
-                <button onclick="exportTXT()" class="px-3 py-1.5 text-sm bg-indigo-50 text-indigo-700 border border-indigo-100 dark:bg-indigo-900/30 dark:text-indigo-300 dark:border-indigo-800/50 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 rounded-lg transition-colors font-medium shadow-sm flex items-center gap-1">
+                <!-- Theme Selector (5 Tones) -->
+                <div class="flex items-center gap-2 bg-theme-bg rounded-lg p-2 shadow-sm border border-theme-border transition-colors duration-500">
+                    <button onclick="setTheme('pastel')" id="btn-pastel" class="w-5 h-5 rounded-full bg-[#609EAD] transition-all ring-2 ring-offset-2 ring-transparent ring-offset-theme-bg hover:scale-110" title="Pastel"></button>
+                    <button onclick="setTheme('coffee')" id="btn-coffee" class="w-5 h-5 rounded-full bg-[#986C51] transition-all ring-2 ring-offset-2 ring-transparent ring-offset-theme-bg hover:scale-110" title="Coffee"></button>
+                    <button onclick="setTheme('lavender')" id="btn-lavender" class="w-5 h-5 rounded-full bg-[#B6B4C2] transition-all ring-2 ring-offset-2 ring-transparent ring-offset-theme-bg hover:scale-110" title="Lavender"></button>
+                    <button onclick="setTheme('nightshade')" id="btn-nightshade" class="w-5 h-5 rounded-full bg-[#00E5FF] transition-all ring-2 ring-offset-2 ring-transparent ring-offset-theme-bg hover:scale-110" title="Nightshade (Dark)"></button>
+                    <button onclick="setTheme('sunset')" id="btn-sunset" class="w-5 h-5 rounded-full bg-[#E79796] transition-all ring-2 ring-offset-2 ring-transparent ring-offset-theme-bg hover:scale-110" title="Sunset (Coral & Olive)"></button>
+                </div>
+
+                <!-- Font Size Controls -->
+                <div class="flex items-center bg-theme-panel rounded-lg p-0.5 shadow-sm border border-theme-border transition-colors duration-500">
+                    <button onclick="changeFontSize(-1)" class="px-2.5 py-1 text-sm font-semibold text-theme-text hover:bg-theme-primary-bg rounded-md transition-all" title="ลดขนาดตัวอักษร">A-</button>
+                    <div class="w-[1px] h-4 bg-theme-border mx-0.5"></div>
+                    <button onclick="changeFontSize(1)" class="px-2.5 py-1 text-sm font-semibold text-theme-text hover:bg-theme-primary-bg rounded-md transition-all" title="เพิ่มขนาดตัวอักษร">A+</button>
+                </div>
+
+                <!-- Action Buttons -->
+                <button onclick="exportTXT()" class="px-3 py-1.5 text-sm bg-theme-btn-primary text-theme-btn-primary-text hover:bg-theme-btn-primary-hover rounded-lg transition-colors font-semibold shadow-sm flex items-center gap-1 border border-transparent">
                     TXT
                 </button>
-                <button onclick="exportDOC()" class="px-3 py-1.5 text-sm bg-blue-50 text-blue-700 border border-blue-100 dark:bg-blue-900/30 dark:text-blue-300 dark:border-blue-800/50 hover:bg-blue-100 dark:hover:bg-blue-900/50 rounded-lg transition-colors font-medium shadow-sm flex items-center gap-1">
+                <button onclick="exportDOC()" class="px-3 py-1.5 text-sm bg-theme-btn-warning text-theme-btn-warning-text hover:bg-theme-btn-warning-hover rounded-lg transition-colors font-semibold shadow-sm flex items-center gap-1 border border-transparent">
                     Word
                 </button>
-                <button onclick="clearNotes(this)" class="px-3 py-1.5 text-sm bg-red-50 text-red-700 border border-red-100 dark:bg-red-900/30 dark:text-red-300 dark:border-red-800/50 hover:bg-red-100 dark:hover:bg-red-900/50 rounded-lg transition-colors font-medium shadow-sm flex items-center justify-center gap-1 w-[60px]">
+                <button onclick="clearNotes(this)" class="px-3 py-1.5 text-sm bg-theme-btn-danger text-theme-btn-danger-text hover:bg-theme-btn-danger-hover rounded-lg transition-colors font-semibold shadow-sm flex items-center justify-center gap-1 w-[60px] border border-transparent">
                     Clear
                 </button>
                 
-                <span id="saveStatus" class="text-xs text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-700 px-3 py-1.5 rounded-full ml-1">Auto-saved</span>
+                <span id="saveStatus" class="text-xs text-theme-primary bg-theme-primary-bg px-3 py-1.5 rounded-full ml-1 font-bold transition-colors duration-500">Auto-saved</span>
             </div>
         </div>
+        
+        <!-- Editor Viewport -->
         <textarea 
             id="editor" 
-            class="flex-grow w-full py-2 text-lg border-none focus:ring-0 outline-none resize-none bg-transparent placeholder-slate-400 dark:placeholder-slate-500 text-slate-800 dark:text-slate-100"
+            class="flex-grow w-full p-5 border border-theme-border rounded-xl focus:ring-2 focus:ring-theme-primary outline-none resize-none bg-theme-bg placeholder-theme-muted text-theme-text shadow-inner transition-colors duration-500"
+            style="font-size: 18px; line-height: 1.6;"
             placeholder="Type meeting notes here... &#10;(Auto-saving enabled)"
         ></textarea>
     </div>
 
     <!-- Resizer -->
-    <div id="resizer" class="hidden md:flex w-2 bg-slate-200 dark:bg-slate-700 hover:bg-indigo-400 dark:hover:bg-indigo-500 cursor-col-resize items-center justify-center transition-colors duration-150 z-20 group">
-        <div class="h-10 w-1 bg-slate-400 dark:bg-slate-500 rounded-full group-hover:bg-white transition-colors"></div>
+    <div id="resizer" class="hidden md:flex w-2 bg-theme-bg hover:bg-theme-primary cursor-col-resize items-center justify-center transition-colors duration-150 z-20 group">
+        <div class="h-10 w-1 bg-theme-border rounded-full group-hover:bg-theme-panel transition-colors"></div>
     </div>
 
     <!-- Right Panel: Audio Controls -->
-    <div id="rightPanel" class="flex-[1] md:flex-[3] p-4 md:p-8 bg-indigo-50/40 dark:bg-slate-900 flex flex-col h-full overflow-y-auto transition-colors duration-300 flex-grow">
-        <h2 class="text-xl font-semibold text-slate-800 dark:text-slate-100 mb-6 flex items-center gap-2">
+    <div id="rightPanel" class="flex-[1] md:flex-[3] p-4 md:p-8 bg-theme-bg flex flex-col h-full overflow-y-auto transition-colors duration-500 flex-grow">
+        <h2 class="text-xl font-bold text-theme-primary mb-6 flex items-center gap-2 transition-colors duration-500 tracking-wide">
             Audio Controls
         </h2>
         
-        <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-indigo-100 dark:border-slate-700 mb-4 shadow-sm transition-colors duration-300">
-            <label for="audioFile" class="block text-sm font-medium text-slate-600 dark:text-slate-300 mb-3">Select Audio File:</label>
+        <div class="bg-theme-panel p-5 rounded-2xl border border-theme-border mb-4 shadow-sm transition-colors duration-500">
+            <label for="audioFile" class="block text-sm font-bold text-theme-text mb-3 transition-colors duration-500">Select Audio File:</label>
             <input 
                 type="file" 
                 id="audioFile" 
                 accept="audio/*"
-                class="block w-full text-sm text-slate-500 dark:text-slate-400 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-medium file:bg-indigo-50 file:text-indigo-700 dark:file:bg-indigo-900/30 dark:file:text-indigo-300 hover:file:bg-indigo-100 dark:hover:file:bg-indigo-900/50 cursor-pointer mb-5 transition-colors"
+                class="block w-full text-sm text-theme-muted file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-bold file:bg-theme-primary-bg file:text-theme-primary hover:file:bg-theme-border cursor-pointer mb-5 transition-colors"
             >
             
             <audio id="audioPlayer" controls class="w-full h-11 rounded-lg outline-none mb-5"></audio>
             
-            <div class="space-y-3 border-t border-slate-100 dark:border-slate-700 pt-5">
+            <div class="space-y-3 border-t border-theme-bg pt-5 transition-colors duration-500">
                 <div class="flex items-center justify-between">
-                    <label class="text-sm font-medium text-slate-600 dark:text-slate-300">Rewind (sec):</label>
-                    <input type="number" id="rewindSec" value="5" min="1" max="60" class="w-16 p-1.5 text-center text-sm border border-slate-200 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-lg focus:ring-2 focus:ring-indigo-400 outline-none transition-colors">
+                    <label class="text-sm font-semibold text-theme-text">Rewind (sec):</label>
+                    <input type="number" id="rewindSec" value="5" min="1" max="60" class="w-16 p-1.5 text-center text-sm border border-theme-border bg-theme-bg text-theme-text rounded-lg focus:ring-2 focus:ring-theme-primary outline-none transition-colors">
                 </div>
                 <div class="flex items-center justify-between">
-                    <label class="text-sm font-medium text-slate-600 dark:text-slate-300">Forward (sec):</label>
-                    <input type="number" id="forwardSec" value="3" min="1" max="60" class="w-16 p-1.5 text-center text-sm border border-slate-200 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-lg focus:ring-2 focus:ring-indigo-400 outline-none transition-colors">
+                    <label class="text-sm font-semibold text-theme-text">Forward (sec):</label>
+                    <input type="number" id="forwardSec" value="3" min="1" max="60" class="w-16 p-1.5 text-center text-sm border border-theme-border bg-theme-bg text-theme-text rounded-lg focus:ring-2 focus:ring-theme-primary outline-none transition-colors">
                 </div>
-                <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-700/50 mt-2">
-                    <label class="text-sm font-medium text-slate-600 dark:text-slate-300">Playback Speed:</label>
-                    <select id="playbackSpeed" class="w-20 p-1.5 text-sm border border-slate-200 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-lg focus:ring-2 focus:ring-indigo-400 outline-none transition-colors">
+                <div class="flex items-center justify-between pt-2 border-t border-theme-bg mt-2">
+                    <label class="text-sm font-semibold text-theme-text">Playback Speed:</label>
+                    <select id="playbackSpeed" class="w-20 p-1.5 text-sm border border-theme-border bg-theme-bg text-theme-text rounded-lg focus:ring-2 focus:ring-theme-primary outline-none transition-colors">
                         <option value="0.5">0.5x</option>
                         <option value="0.75">0.75x</option>
                         <option value="1" selected>1.0x</option>
@@ -133,66 +279,95 @@
             </div>
         </div>
 
-        <div id="statusMsg" class="mb-4 p-3.5 rounded-xl text-sm font-medium text-center bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 transition-colors duration-300 shadow-sm">
+        <div id="statusMsg" class="mb-4 p-3.5 rounded-xl text-sm font-medium text-center bg-theme-panel text-theme-muted transition-colors duration-500 shadow-sm border border-theme-border">
             Status: Please upload an audio file
         </div>
 
-        <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-indigo-100 dark:border-slate-700 shadow-sm transition-colors duration-300">
-            <h3 class="text-sm font-semibold text-slate-800 dark:text-slate-200 mb-4 flex items-center gap-2">
+        <div class="bg-theme-panel p-5 rounded-2xl border border-theme-border shadow-sm transition-colors duration-500">
+            <h3 class="text-sm font-bold text-theme-text mb-4 flex items-center gap-2 transition-colors duration-500">
                 Hotkey Settings (Click to change):
             </h3>
-            <div class="space-y-3 text-sm text-slate-600 dark:text-slate-400">
+            <div class="space-y-3 text-sm text-theme-text">
                 <div class="flex items-center justify-between">
                     <span>Play / Pause</span>
-                    <input type="text" id="inputPlayPause" readonly class="w-24 text-center font-semibold text-indigo-700 dark:text-indigo-300 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg p-1.5 focus:ring-2 focus:ring-indigo-400 cursor-pointer outline-none transition-colors" value="F9">
+                    <input type="text" id="inputPlayPause" readonly class="w-24 text-center font-bold text-theme-primary bg-theme-primary-bg border border-theme-border rounded-lg p-1.5 focus:ring-2 focus:ring-theme-primary cursor-pointer outline-none transition-colors" value="F9">
                 </div>
                 <div class="flex items-center justify-between">
                     <span>Rewind</span>
-                    <input type="text" id="inputRewind" readonly class="w-24 text-center font-semibold text-indigo-700 dark:text-indigo-300 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg p-1.5 focus:ring-2 focus:ring-indigo-400 cursor-pointer outline-none transition-colors" value="F10">
+                    <input type="text" id="inputRewind" readonly class="w-24 text-center font-bold text-theme-primary bg-theme-primary-bg border border-theme-border rounded-lg p-1.5 focus:ring-2 focus:ring-theme-primary cursor-pointer outline-none transition-colors" value="F10">
                 </div>
                 <div class="flex items-center justify-between">
                     <span>Forward</span>
-                    <input type="text" id="inputForward" readonly class="w-24 text-center font-semibold text-indigo-700 dark:text-indigo-300 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg p-1.5 focus:ring-2 focus:ring-indigo-400 cursor-pointer outline-none transition-colors" value="F11">
+                    <input type="text" id="inputForward" readonly class="w-24 text-center font-bold text-theme-primary bg-theme-primary-bg border border-theme-border rounded-lg p-1.5 focus:ring-2 focus:ring-theme-primary cursor-pointer outline-none transition-colors" value="F11">
                 </div>
-                <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-700/50 mt-2">
+                <div class="flex items-center justify-between pt-2 border-t border-theme-bg mt-2">
                     <span>Insert Timestamp</span>
-                    <input type="text" id="inputTimestamp" readonly class="w-24 text-center font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-700/50 rounded-lg p-1.5 focus:ring-2 focus:ring-emerald-400 cursor-pointer outline-none transition-colors" value="F12">
+                    <input type="text" id="inputTimestamp" readonly class="w-24 text-center font-bold text-theme-primary bg-theme-primary-bg border border-theme-border rounded-lg p-1.5 focus:ring-2 focus:ring-theme-primary cursor-pointer outline-none transition-colors" value="F12">
                 </div>
             </div>
         </div>
     </div>
 
     <script>
-        // --- Dark Mode System ---
+        // --- 🎨 Theme Engine ---
         const htmlEl = document.documentElement;
-        const themeToggle = document.getElementById('themeToggle');
+        const btnPastel = document.getElementById('btn-pastel');
+        const btnCoffee = document.getElementById('btn-coffee');
+        const btnLavender = document.getElementById('btn-lavender');
+        const btnNightshade = document.getElementById('btn-nightshade');
+        const btnSunset = document.getElementById('btn-sunset');
 
-        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            htmlEl.classList.add('dark');
-            themeToggle.textContent = 'Light Mode';
-        } else {
-            htmlEl.classList.remove('dark');
-            themeToggle.textContent = 'Dark Mode';
+        // Load saved theme or default to pastel
+        let currentTheme = localStorage.getItem('app_theme') || 'pastel';
+        setTheme(currentTheme);
+
+        function setTheme(themeName) {
+            currentTheme = themeName;
+            htmlEl.setAttribute('data-theme', themeName);
+            localStorage.setItem('app_theme', themeName);
+            updateThemeSwatches(themeName);
         }
 
-        themeToggle.addEventListener('click', () => {
-            htmlEl.classList.toggle('dark');
-            if (htmlEl.classList.contains('dark')) {
-                localStorage.setItem('theme', 'dark');
-                themeToggle.textContent = 'Light Mode';
-            } else {
-                localStorage.setItem('theme', 'light');
-                themeToggle.textContent = 'Dark Mode';
-            }
-        });
+        function updateThemeSwatches(themeName) {
+            [btnPastel, btnCoffee, btnLavender, btnNightshade, btnSunset].forEach(btn => {
+                btn.classList.remove('ring-theme-primary');
+                btn.classList.add('ring-transparent');
+            });
+            
+            if (themeName === 'pastel') btnPastel.classList.replace('ring-transparent', 'ring-theme-primary');
+            else if (themeName === 'coffee') btnCoffee.classList.replace('ring-transparent', 'ring-theme-primary');
+            else if (themeName === 'lavender') btnLavender.classList.replace('ring-transparent', 'ring-theme-primary');
+            else if (themeName === 'nightshade') btnNightshade.classList.replace('ring-transparent', 'ring-theme-primary');
+            else if (themeName === 'sunset') btnSunset.classList.replace('ring-transparent', 'ring-theme-primary');
+        }
 
-        // --- Export System ---
         const editor = document.getElementById('editor');
 
+        // --- Font Size Management ---
+        let currentFontSize = 18; 
+        const savedFontSize = localStorage.getItem('editor_font_size');
+        
+        if (savedFontSize) {
+            currentFontSize = parseInt(savedFontSize);
+            editor.style.fontSize = currentFontSize + 'px';
+        }
+
+        function changeFontSize(step) {
+            currentFontSize += (step * 2);
+            if (currentFontSize < 12) currentFontSize = 12;
+            if (currentFontSize > 36) currentFontSize = 36;
+            
+            editor.style.fontSize = currentFontSize + 'px';
+            localStorage.setItem('editor_font_size', currentFontSize);
+            
+            updateStatus(`Font size: ${currentFontSize}px`);
+        }
+
+        // --- Export System ---
         function exportTXT() {
             const text = editor.value;
             if(!text.trim()) {
-                updateStatus("No text to save.", 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400');
+                updateStatus("No text to save.", 'warning');
                 return;
             }
             
@@ -208,7 +383,7 @@
         function exportDOC() {
             const text = editor.value;
             if(!text.trim()) {
-                updateStatus("No text to save.", 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400');
+                updateStatus("No text to save.", 'warning');
                 return;
             }
 
@@ -234,12 +409,10 @@
         function clearNotes(btn) {
             if (btn.innerText.trim() === 'Clear') {
                 btn.innerText = 'Sure?';
-                btn.style.backgroundColor = '#dc2626'; // bg-red-600 override
-                btn.style.color = '#ffffff';
+                btn.style.backgroundColor = 'var(--btn-danger-hover)'; 
                 clearConfirmTimeout = setTimeout(() => {
                     btn.innerText = 'Clear';
                     btn.style.backgroundColor = '';
-                    btn.style.color = '';
                 }, 3000);
             } else {
                 clearTimeout(clearConfirmTimeout);
@@ -248,8 +421,7 @@
                 saveStatus.textContent = 'Cleared';
                 btn.innerText = 'Clear';
                 btn.style.backgroundColor = '';
-                btn.style.color = '';
-                updateStatus('Notes cleared.', 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400');
+                updateStatus('Notes cleared.', 'success');
             }
         }
 
@@ -277,10 +449,9 @@
         inputForward.value = hotkeyForward;
         if(inputTimestamp) inputTimestamp.value = hotkeyTimestamp;
         
-        // Speed Control
         playbackSpeed.addEventListener('change', (e) => {
             audioPlayer.playbackRate = parseFloat(e.target.value);
-            updateStatus(`Speed set to ${e.target.value}x`, 'bg-indigo-50 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400');
+            updateStatus(`Speed set to ${e.target.value}x`);
         });
 
         function formatKey(e) {
@@ -292,7 +463,6 @@
             
             let key = e.key;
             if (['Control', 'Alt', 'Shift', 'Meta'].includes(key)) return keys.join('+');
-            
             if (key === ' ') key = 'Space';
             else if (key.length === 1) key = key.toUpperCase();
             
@@ -317,7 +487,7 @@
                 updateVarCallback(keyStr);
                 
                 inputElement.blur();
-                updateStatus(`Saved: ${keyStr}`, 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400');
+                updateStatus(`Saved Hotkey: ${keyStr}`, 'success');
             });
             
             inputElement.addEventListener('blur', function() {
@@ -330,9 +500,20 @@
         setupHotkeyInput(inputForward, 'hotkey_forward', (val) => { hotkeyForward = val; }, 'F11');
         if(inputTimestamp) setupHotkeyInput(inputTimestamp, 'hotkey_timestamp', (val) => { hotkeyTimestamp = val; }, 'F12');
 
-        function updateStatus(text, colorClasses) {
+        // Dynamic Status System using Theme Variables
+        function updateStatus(text, type = 'default') {
             statusMsg.textContent = text;
-            statusMsg.className = `mb-4 p-3.5 rounded-xl text-sm font-medium text-center transition-colors duration-300 shadow-sm ${colorClasses}`;
+            let baseClasses = 'mb-4 p-3.5 rounded-xl text-sm font-bold text-center transition-colors duration-300 shadow-sm border ';
+            
+            if (type === 'success') {
+                statusMsg.className = baseClasses + 'bg-theme-btn-primary text-theme-btn-primary-text border-transparent';
+            } else if (type === 'warning') {
+                statusMsg.className = baseClasses + 'bg-theme-btn-warning text-theme-btn-warning-text border-transparent';
+            } else if (type === 'danger') {
+                statusMsg.className = baseClasses + 'bg-theme-btn-danger text-theme-btn-danger-text border-transparent';
+            } else {
+                statusMsg.className = baseClasses + 'bg-theme-panel text-theme-muted border-theme-border';
+            }
         }
 
         // --- Auto-save System ---
@@ -358,14 +539,14 @@
                 const objectUrl = URL.createObjectURL(file);
                 audioPlayer.src = objectUrl;
                 audioPlayer.playbackRate = parseFloat(playbackSpeed.value);
-                updateStatus(`Ready to play`, 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400');
+                updateStatus(`Ready to play`, 'success');
             }
         });
 
         // Insert Timestamp Function
         function insertTimestamp() {
             if (!audioPlayer.src) {
-                updateStatus('Please select an audio file first', 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400');
+                updateStatus('Please select an audio file first', 'warning');
                 return;
             }
             const time = Math.floor(audioPlayer.currentTime);
@@ -386,7 +567,7 @@
 
             localStorage.setItem('meeting_notes', editor.value);
             saveStatus.textContent = 'Auto-saved';
-            updateStatus(`Inserted timestamp ${timeString.trim()}`, 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400');
+            updateStatus(`Inserted timestamp ${timeString.trim()}`, 'success');
         }
 
         document.addEventListener('keydown', function(e) {
@@ -399,26 +580,26 @@
             e.preventDefault(); 
 
             if (!audioPlayer.src) {
-                updateStatus('Please select an audio file', 'bg-red-50 text-red-600 dark:bg-red-900/30 dark:text-red-400');
-                audioFile.classList.add('ring-2', 'ring-red-400', 'ring-offset-1', 'dark:ring-offset-slate-800');
-                setTimeout(() => audioFile.classList.remove('ring-2', 'ring-red-400', 'ring-offset-1', 'dark:ring-offset-slate-800'), 1000);
+                updateStatus('Please select an audio file', 'danger');
+                audioFile.classList.add('ring-2', 'ring-theme-danger', 'ring-offset-1', 'ring-offset-theme-panel');
+                setTimeout(() => audioFile.classList.remove('ring-2', 'ring-theme-danger', 'ring-offset-1', 'ring-offset-theme-panel'), 1000);
                 return;
             }
 
             if (pressedKey === hotkeyPlayPause) {
                 if (audioPlayer.paused) {
                     audioPlayer.play();
-                    updateStatus('Playing...', 'bg-indigo-50 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400');
+                    updateStatus('Playing...', 'success');
                 } else {
                     audioPlayer.pause();
-                    updateStatus('Paused', 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400');
+                    updateStatus('Paused', 'warning');
                 }
             } 
             else if (pressedKey === hotkeyRewind) {
                 let sec = parseFloat(rewindSec.value) || 5;
                 audioPlayer.currentTime = Math.max(0, audioPlayer.currentTime - sec);
                 audioPlayer.play();
-                updateStatus(`Rewinded ${sec}s`, 'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300');
+                updateStatus(`Rewinded ${sec}s`);
             }
             else if (pressedKey === hotkeyForward) {
                 let sec = parseFloat(forwardSec.value) || 3;
@@ -428,7 +609,7 @@
                 }
                 audioPlayer.currentTime = newTime;
                 audioPlayer.play();
-                updateStatus(`Forwarded ${sec}s`, 'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300');
+                updateStatus(`Forwarded ${sec}s`);
             }
             else if (pressedKey === hotkeyTimestamp) {
                 insertTimestamp();
@@ -436,11 +617,11 @@
         });
 
         audioPlayer.addEventListener('play', () => {
-            updateStatus('Playing...', 'bg-indigo-50 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400');
+            updateStatus('Playing...', 'success');
         });
         
         audioPlayer.addEventListener('pause', () => {
-            updateStatus('Paused', 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400');
+            updateStatus('Paused', 'warning');
         });
 
         // --- Resizable Panels ---
@@ -456,12 +637,9 @@
 
         document.addEventListener('mousemove', (e) => {
             if (!isResizing) return;
-            
             let newWidth = (e.clientX / window.innerWidth) * 100;
-            
             if (newWidth < 20) newWidth = 20;
             if (newWidth > 80) newWidth = 80;
-
             leftPanel.style.flex = `0 0 ${newWidth}%`;
         });
 
